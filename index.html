@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Good Morning, Deema 💐</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd6e8, #ffeaf3, #fff0f7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .container {
+    text-align: center;
+    color: #e84a8a;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 25px;
+    box-shadow: 0 0 25px rgba(255, 180, 200, 0.6);
+    width: 90%;
+    max-width: 500px;
+  }
+
+  h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.3em;
+    color: #ff77aa;
+    margin-bottom: 10px;
+  }
+
+  .message {
+    white-space: pre-line;
+    font-size: 1.05em;
+    line-height: 1.7em;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+  }
+
+  .show {
+    opacity: 1;
+  }
+
+  .heart {
+    position: absolute;
+    color: #ff99c8;
+    font-size: 16px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateY(-120vh) scale(1.2);
+      opacity: 0;
+    }
+  }
+
+  .button {
+    background: #ffb6c1;
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .button:hover {
+    background: #ff94a9;
+    transform: scale(1.05);
+  }
+</style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>💗 Good Morning, Deema 💐</h1>
+    <p id="message" class="message"></p>
+    <button id="startBtn" class="button">💕 tap to start your morning 💐</button>
+  </div>
+
+  <audio id="bgMusic" src="Calum Scott - You Are The Reason (Official Video).mp3" loop></audio>
+
+  <script>
+    const messageText = `hiii my sunshine!! ☀️💞
+
+wake up pretty — i couldn’t wait to send you a little morning hug. 💕
+i hope your morning is as soft as your smile, and your day is full of tiny happy things.
+
+drink something warm, breathe a little, and remember:
+you make the world sweeter just by being you. 🌷
+
+smile for me? okay good.
+have the best morning, deema. 🌸
+
+with all the squishy love 💖💫`;
+
+    const messageEl = document.getElementById('message');
+    const btn = document.getElementById('startBtn');
+    const bgMusic = document.getElementById('bgMusic');
+
+    function typeWriter(text, i = 0) {
+      if (i < text.length) {
+        messageEl.textContent += text.charAt(i);
+        setTimeout(() => typeWriter(text, i + 1), 40);
+      } else {
+        messageEl.classList.add('show');
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = ['💗','💞','💖','💘','💝'][Math.floor(Math.random()*5)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 4 + Math.random() * 4 + 's';
+      heart.style.fontSize = 14 + Math.random() * 16 + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    btn.addEventListener('click', () => {
+      btn.style.display = 'none';
+      bgMusic.volume = 0.3;
+      bgMusic.play();
+      messageEl.textContent = '';
+      messageEl.classList.remove('show');
+      typeWriter(messageText);
+      setInterval(createHeart, 800);
+    });
+  </script>
+</body>
+</html>
